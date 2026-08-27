@@ -435,7 +435,9 @@ services:
   # Cube semantic-layer API used by Formbricks analytics dashboards.
   cube:
     restart: always
-    image: cubejs/cube:v1.6.6
+    build:
+      context: .
+      dockerfile: cube/Dockerfile
     command:
       - sh
       - -c
@@ -463,9 +465,6 @@ services:
       CUBEJS_DEFAULT_API_SCOPES: meta,data
       CUBEJS_EXTERNAL_DEFAULT: ${CUBEJS_EXTERNAL_DEFAULT:-false}
       CUBEJS_CACHE_AND_QUEUE_DRIVER: memory
-    volumes:
-      - ./cube/cube.js:/cube/conf/cube.js:ro
-      - ./cube/schema:/cube/conf/model:ro
     healthcheck:
       test:
         [
