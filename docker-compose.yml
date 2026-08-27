@@ -273,7 +273,7 @@ services:
 
   # Run Formbricks Prisma migrations before Hub writes tables to the shared database.
   formbricks-migrate:
-    image: ghcr.io/formbricks/formbricks:latest
+    image: ghcr.io/formbricks/formbricks:5.4.0
     restart: "no"
     env_file:
       - path: .env
@@ -290,7 +290,7 @@ services:
 
   formbricks:
     restart: always
-    image: ghcr.io/formbricks/formbricks:latest
+    image: ghcr.io/formbricks/formbricks:5.4.0
     env_file:
       - path: .env
         required: false
